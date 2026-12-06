@@ -38,9 +38,11 @@
 
 ### 2. モデルの変更（任意）
 Settings → Secrets and variables → Actions → Variables に以下を登録するとモデルを上書きできます。
-- GEMINI_MODEL（初期値：gemini-2.5-flash）
+- GEMINI_MODEL（初期値：gemini-3.5-flash-lite）
 - OPENAI_MODEL（初期値：gpt-4o-mini）
 - ANTHROPIC_MODEL（初期値：claude-haiku-5-5）
+
+Gemini 3.5 Flash-Lite の Google 検索連携には有料 API プランが必要です。課金設定は利用者が確認してください。
 
 モデル名・無料枠・料金・提供状況は変更されるため、各社の最新APIドキュメントと利用画面で確認してください。
 
