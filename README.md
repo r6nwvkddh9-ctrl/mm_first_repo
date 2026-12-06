@@ -6,7 +6,7 @@
 ## システム概要
 毎週月曜日09:00（日本時間）にGitHub Actionsが起動し、次のマルチAI定例会議を実行します。
 
-1. **Gemini Flash**：Google検索グラウンディングを利用し、2〜4か月先の日本市場トレンド・季節需要・SNS投稿切り口を調査
+1. **Gemini Flash-Lite（無料枠向け）**：Google検索連携（Grounding）は使わず、通常のテキスト生成だけで2〜4か月先の季節需要・商品トレンドの仮説とSNS投稿案を作成。リアルタイムの市場調査ではありません
 2. **OpenAI**：調査をもとにA/B各2案の商品企画を作成
 3. **Claude**：著作権・商標、在庫、工数、価格、売れにくさを監査。Claudeのキー未設定・APIエラー時はOpenAIで代替
 4. **OpenAI議長**：議論を統合し、A/B各1案の推奨、Canva指示書、X/Instagram投稿案、次のタスクを作成
@@ -42,7 +42,9 @@ Settings → Secrets and variables → Actions → Variables に以下を登録�
 - OPENAI_MODEL（初期値：gpt-4o-mini）
 - ANTHROPIC_MODEL（初期値：claude-haiku-5-5）
 
-Gemini 3.5 Flash-Lite の Google 検索連携には有料 API プランが必要です。課金設定は利用者が確認してください。
+**無料プラン運用方針**：Geminiでは Google検索連携（Grounding / `google_search` ツール）を使用せず、通常テキスト生成のみを利用します。Geminiの請求先設定や有料プランへの移行は不要です。ただし無料枠の利用可否・上限やモデル提供状況はアカウント・地域・時期で異なり、上限超過時にはAPIが失敗することがあります。追加課金しないためGoogle側の請求先は設定しないでください。
+
+**注意**：Geminiには外部検索手段を与えていないため、最新の検索数・SNSトレンド・競合データは取得できません。議事録の「調査」は仮説分析で、数値・出典・URLを捏造しない設計です。OpenAIとClaudeのAPIは別サービスで、Gemini無料枠とは別に料金が発生する場合があります。
 
 モデル名・無料枠・料金・提供状況は変更されるため、各社の最新APIドキュメントと利用画面で確認してください。
 
@@ -67,6 +69,6 @@ Python 3.11以上を用意し、pip install -r requirements.txtを実行。 .env
 
 ## セキュリティ・注意事項
 - APIキーはGitHub Secretsまたはローカルの.envで管理し、コード・レポート・ログに書かないでください。
-- AIのトレンド調査は公開情報に基づく参考情報です。SNSの非公開指標や売上を保証しません。
+- Geminiによる調査は外部検索なしの仮説分析です。最新の市場情報やSNS指標を取得・確認しているわけではありません。売上を保証しません。
 - 著作権・商標・意匠・販売規約、原価・手数料・税務は販売前に必ず確認してください。
 - Actionsの自動コミットにはリポジトリのActions権限設定が必要です（Workflow permissionsでRead and write permissionsを許可）。
