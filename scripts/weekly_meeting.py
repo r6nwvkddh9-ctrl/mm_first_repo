@@ -152,7 +152,7 @@ def section(text: str, pattern: str, fallback: str) -> str:
         return fallback
     out = []
     for line in lines[start + 1:]:
-        if re.match(r"^#{1,2}\\s", line):
+        if re.match(r"^#{1,2}\s", line):
             break
         out.append(line)
     return ("\n".join(out).strip() or fallback)[:1800]
