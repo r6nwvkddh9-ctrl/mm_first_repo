@@ -9,7 +9,6 @@ from datetime import date
 from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
-from google.genai import types
 from openai import OpenAI
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,20 +34,19 @@ def required_key(name: str) -> str:
 def gemini_research(today: date) -> str:
     client = genai.Client(api_key=required_key("GEMINI_API_KEY"))
     prompt = f"""
-調査基準日：{today.isoformat()}。日本市場について、現在から2〜4か月先の季節需要を調査。
+調査基準日：{today.isoformat()}。日本市場について、現在から2〜4か月先の季節需要を、一般的な知識から推測・分析。
 A：アパレル・雑貨（ボタニカル、日常の小さな癒やし、セルフケア、パーソナルギフト）。
 B：LINE絵文字、スマホ壁紙、デジタルメモ、KDP癒やし絵本・ぬりえ。
-各領域で季節イベント、検索需要の兆候、SNSで伸びる投稿の切り口、色・モチーフ、
+各領域で季節イベント、需要の仮説、SNS投稿の切り口、色・モチーフ、
 想定顧客、競合との差別化、低コスト検証案を整理。
-可能な限り公開情報のURL・媒体名・確認日を付記し、事実と仮説を分ける。
-閲覧数等が公開されていない場合はその旨を明記し、バズを断定しない。
+この実行では外部検索・Web閲覧・最新市場データへのアクセスは行わない。URL、媒体名、確認日、検索数、SNS投稿実績を創作しない。知識に基づく一般論と未検証の仮説を明確に分ける。
+現在の流行や検索需要を確認済みと断定しない。具体的な数値は根拠がない限り記載しない。
 最後にA/B各領域の有望な切り口を優先順位付きで3つずつ提示。
 """
     log.info("Gemini調査開始 model=%s", GEMINI_MODEL)
     response = client.models.generate_content(
         model=GEMINI_MODEL, contents=prompt,
-        config=types.GenerateContentConfig(
-            tools=[types.Tool(google_search=types.GoogleSearch())], temperature=0.4))
+        config={"temperature": 0.4})
     result = (response.text or "").strip()
     if not result:
         raise RuntimeError("Geminiから空の調査結果が返されました。")
@@ -140,7 +138,7 @@ Gemini調査：
 6. Instagramキャプション＋ハッシュタグちょうど10個
 7. 今週の実行タスク（優先順位、成果物、完了条件）
 8. リスク・要確認事項
-9. 参考情報・出典（URLを維持。確認できない情報は未確認と明記）
+9. 参考情報・検証が必要な項目（外部検索していないので架空のURL・出典は作らない）
 小さく検証できる順にし、売上やSNS反応を保証しない。""")
 
 
@@ -207,7 +205,7 @@ def main() -> int:
 - 監査：{auditor}
 - 議長：OpenAI（{OPENAI_MODEL}）
 
-## 1. トレンド調査（Gemini）
+## 1. 季節需要・商品トレンド仮説（Gemini・外部検索なし）
 {research}
 
 ## 2. 企画クリエイティブ担当（OpenAI）
@@ -220,7 +218,7 @@ def main() -> int:
 {minutes}
 
 ---
-*AIによる調査・企画支援です。市場データ、権利関係、原価、販売条件は公開元・専門家・各販売サービスで再確認してください。*
+*AIによる調査・企画支援です。外部検索を使わないため最新トレンドの実測調査ではなく仮説分析です。市場データ、権利関係、原価、販売条件は公式情報・各販売サービスで再確認してください。*
 """
         report_path.write_text(full, encoding="utf-8")
         update_status(today, minutes, auditor)
