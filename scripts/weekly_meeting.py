@@ -22,7 +22,7 @@ logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper(),
 log = logging.getLogger("weekly-meeting")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
 OPENAI_MODEL = os.getenv("OPENAI_MODEL") or "gpt-4o-mini"
-ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL") or "claude-3-5-haiku-latest"
+ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL") or "claude-haiku-5-5"
 
 
 def required_key(name: str) -> str:
