@@ -20,9 +20,9 @@ logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper(),
                     format="%(asctime)s [%(levelname)s] %(message)s",
                     handlers=[logging.StreamHandler(sys.stdout)])
 log = logging.getLogger("weekly-meeting")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
+OPENAI_MODEL = os.getenv("OPENAI_MODEL") or "gpt-4o-mini"
+ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL") or "claude-3-5-haiku-latest"
 
 
 def required_key(name: str) -> str:
@@ -152,7 +152,7 @@ def section(text: str, pattern: str, fallback: str) -> str:
         return fallback
     out = []
     for line in lines[start + 1:]:
-        if line.startswith("# "):
+        if re.match(r"^#{1,2}\\s", line):
             break
         out.append(line)
     return ("\n".join(out).strip() or fallback)[:1800]
