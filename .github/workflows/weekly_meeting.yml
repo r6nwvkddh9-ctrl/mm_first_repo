@@ -30,12 +30,12 @@ jobs:
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
       - name: Run weekly AI meeting
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
-          ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
-          GEMINI_MODEL: \${{ vars.GEMINI_MODEL }}
-          OPENAI_MODEL: \${{ vars.OPENAI_MODEL }}
-          ANTHROPIC_MODEL: \${{ vars.ANTHROPIC_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           TZ: Asia/Tokyo
         run: python scripts/weekly_meeting.py
       - name: Commit and push reports
