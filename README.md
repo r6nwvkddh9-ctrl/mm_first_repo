@@ -40,7 +40,7 @@
 Settings → Secrets and variables → Actions → Variables に以下を登録するとモデルを上書きできます。
 - GEMINI_MODEL（初期値：gemini-2.5-flash）
 - OPENAI_MODEL（初期値：gpt-4o-mini）
-- ANTHROPIC_MODEL（初期値：claude-3-5-haiku-latest）
+- ANTHROPIC_MODEL（初期値：claude-haiku-5-5）
 
 モデル名・無料枠・料金・提供状況は変更されるため、各社の最新APIドキュメントと利用画面で確認してください。
 
